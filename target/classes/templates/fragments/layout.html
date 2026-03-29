@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${title}">EventWeather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<header th:fragment="header">
+    <div class="container">
+        <a class="logo" th:href="@{/}">Event<span>Weather</span></a>
+        <nav>
+            <a th:href="@{/}">Головна</a>
+            <a th:href="@{/events}">Івенти</a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer">
+    <div class="container">
+        EventWeather — дані з internet-bilet.ua.com &amp; Open-Meteo
+    </div>
+</footer>
+
+</body>
+</html>

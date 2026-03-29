@@ -1,0 +1,532 @@
+/* =============================================
+   EventWeather — minimalist UI
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg:        #f8f8f6;
+    --surface:   #ffffff;
+    --border:    #e8e8e4;
+    --text:      #1a1a1a;
+    --muted:     #888880;
+    --accent:    #2d6a4f;
+    --accent-lt: #e8f5ee;
+    --red:       #c0392b;
+    --yellow:    #d4a017;
+    --green:     #2d6a4f;
+    --radius:    10px;
+    --shadow:    0 1px 4px rgba(0,0,0,.07);
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+/* ---------- Layout ---------- */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- Header ---------- */
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+    color: var(--accent);
+}
+
+.logo span { color: var(--text); font-weight: 400; }
+
+nav a {
+    margin-left: 24px;
+    color: var(--muted);
+    font-size: 14px;
+    transition: color .2s;
+}
+
+nav a:hover, nav a.active { color: var(--text); }
+
+/* ---------- Main ---------- */
+
+main { padding: 40px 0 80px; }
+
+/* ---------- Hero (index page) ---------- */
+
+.hero {
+    text-align: center;
+    padding: 64px 0 48px;
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto 32px;
+}
+
+.hero-stats {
+    display: inline-flex;
+    gap: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 32px;
+}
+
+.hero-stats .stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.hero-stats .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+/* ---------- Filter bar ---------- */
+
+.filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 140px;
+}
+
+.filter-group label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: opacity .2s, background .2s;
+}
+
+.btn:hover { opacity: .85; }
+
+.btn-primary   { background: var(--accent); color: #fff; }
+.btn-outline   { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-ghost     { background: transparent; color: var(--muted); }
+.btn-sm        { padding: 6px 12px; font-size: 13px; }
+
+/* ---------- Event grid ---------- */
+
+.events-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.events-meta .count {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* ---------- Event card ---------- */
+
+.event-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .2s, box-shadow .2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+}
+
+.event-card__image {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: var(--border);
+}
+
+.event-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.event-card__badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.event-card__body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.event-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.event-card__meta .dot { color: var(--border); }
+
+.event-card__title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.event-card__title:hover { color: var(--accent); }
+
+.event-card__footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.event-card__venue {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+}
+
+.event-card__price {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* ---------- Weather badge ---------- */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-green   { background: #e8f5ee; color: var(--green); }
+.badge-yellow  { background: #fdf6e3; color: var(--yellow); }
+.badge-red     { background: #fdecea; color: var(--red); }
+.badge-unknown { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+/* ---------- Event detail ---------- */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    align-items: start;
+}
+
+.detail-poster {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.detail-poster img {
+    width: 100%;
+    display: block;
+}
+
+.detail-main h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+.detail-info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.detail-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.detail-info-item .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.detail-info-item .value {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.detail-description {
+    color: #333;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.weather-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.weather-card h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.weather-card .big-badge {
+    font-size: 15px;
+    padding: 8px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+}
+
+.weather-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.weather-stat:last-child { border-bottom: none; }
+.weather-stat .ws-label  { color: var(--muted); }
+.weather-stat .ws-value  { font-weight: 600; }
+
+/* ---------- Empty state ---------- */
+
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+}
+
+.empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
+.empty-state p { font-size: 15px; }
+
+/* ---------- Flash message ---------- */
+
+.flash {
+    background: var(--accent-lt);
+    border: 1px solid #b7dfca;
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* ---------- Admin bar ---------- */
+
+.admin-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+    .detail-layout { grid-template-columns: 1fr; }
+    .hero h1       { font-size: 1.8rem; }
+    .events-grid   { grid-template-columns: 1fr; }
+    .filter-bar    { flex-direction: column; }
+}
+
+/* Стилі для спливаючого вікна опису */
+.desc-tooltip {
+    position: absolute;
+    z-index: 1000;
+    width: 300px;
+    background: white;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    font-size: 13px;
+    color: var(--text-color, #333);
+    pointer-events: auto;
+}
+.custom-tooltip {
+    position: absolute;
+    z-index: 1000;
+    background: #ffffff;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    font-size: 13px;
+    color: var(--text-color, #333);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* Коли вікно активне */
+.custom-tooltip.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Специфічні налаштування для опису */
+.desc-tooltip {
+    width: 320px;
+    pointer-events: auto; /* Щоб можна було виділити текст */
+    line-height: 1.5;
+}
+
+/* Специфічні налаштування для погоди */
+.weather-tooltip {
+    width: 220px;
+    pointer-events: none; /* Щоб мишка не чіплялася за вікно */
+}
+
+.weather-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.weather-grid .wg-label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.weather-grid .wg-value {
+    font-weight: 600;
+    text-align: right;
+}
+
+.weather-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}

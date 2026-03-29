@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Івент — EventWeather')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <div class="container">
+
+        <a th:href="@{/events}" class="btn btn-ghost btn-sm" style="margin-bottom:24px; display:inline-flex;">← Назад до списку</a>
+
+        <div class="detail-layout">
+
+            <div>
+                <div class="detail-poster" th:if="${event.imageUrl}">
+                    <img th:src="${event.imageUrl}" th:alt="${event.title}"/>
+                </div>
+
+                <div class="detail-main" style="margin-top:24px;">
+                    <h1 th:text="${event.title}">Назва</h1>
+
+                    <div class="detail-info-row">
+                        <div class="detail-info-item">
+                            <span class="label">Дата</span>
+                            <span class="value" th:text="${#temporals.format(event.eventDate, 'dd MMMM yyyy')}">01 Січня 2026</span>
+                        </div>
+                        <div class="detail-info-item" th:if="${event.eventTime}">
+                            <span class="label">Час</span>
+                            <span class="value" th:text="${#temporals.format(event.eventTime, 'HH:mm')}">19:00</span>
+                        </div>
+                        <div class="detail-info-item" th:if="${event.city}">
+                            <span class="label">Місто</span>
+                            <span class="value" th:text="${event.city}">Київ</span>
+                        </div>
+                        <div class="detail-info-item" th:if="${event.venue}">
+                            <span class="label">Майданчик</span>
+                            <span class="value" th:text="${event.venue}">Venue</span>
+                        </div>
+                        <div class="detail-info-item" th:if="${event.eventType}">
+                            <span class="label">Категорія</span>
+                            <span class="value" th:text="${event.eventType}">Концерт</span>
+                        </div>
+                        <div class="detail-info-item" th:if="${event.priceInfo}">
+                            <span class="label">Квитки</span>
+                            <span class="value" th:text="${event.priceInfo}">від 200 грн</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-description" th:if="${event.description}" th:utext="${event.description}"></div>
+
+                    <div style="margin-top:24px;">
+                        <a th:href="${event.url}" target="_blank" class="btn btn-primary">
+                            Купити квитки на першоджерелі ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="weather-card">
+                    <h3>Прогноз погоди</h3>
+
+                    <div th:if="${event.weatherStatus != null && event.weatherStatus.name() != 'UNKNOWN'}">
+                        <span class="badge big-badge" th:classappend="${event.weatherBadgeClass}"
+                              th:text="${event.weatherEmoji + ' ' +
+                                  (event.weatherStatus.name() == 'GREEN' ? 'Чудова погода' :
+                                   event.weatherStatus.name() == 'YELLOW' ? 'Можливий дощ' :
+                                   'Погана погода — будьте обережні')}">⚪</span>
+
+                        <div class="weather-stat" th:if="${event.precipProbability != null}">
+                            <span class="ws-label">Ймовірність дощу</span>
+                            <span class="ws-value" th:text="${event.precipProbability} + '%'">0%</span>
+                        </div>
+                        <div class="weather-stat" th:if="${event.tempAvgC != null}">
+                            <span class="ws-label">Температура</span>
+                            <span class="ws-value" th:text="${event.tempAvgC} + ' °C'">0 °C</span>
+                        </div>
+                        <div class="weather-stat" th:if="${event.windMaxKmh != null}">
+                            <span class="ws-label">Вітер</span>
+                            <span class="ws-value" th:text="${event.windMaxKmh} + ' км/год'">0 км/год</span>
+                        </div>
+                    </div>
+
+                    <div th:if="${event.weatherStatus == null || event.weatherStatus.name() == 'UNKNOWN'}"
+                         style="color:var(--muted); font-size:14px; text-align:center; padding:20px 0;">
+                        <div style="font-size:2rem; margin-bottom:8px;">⚪</div>
+                        Прогноз доступний лише на 16 днів наперед
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

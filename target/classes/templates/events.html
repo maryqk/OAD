@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Івенти — EventWeather')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <div class="container">
+
+        <div th:if="${message}" class="flash" th:text="${message}"></div>
+
+        <form id="filter-form">
+            <div class="filter-bar">
+                <div class="filter-group" style="flex:2; min-width:200px;">
+                    <label>Пошук</label>
+                    <input type="text" name="keyword" id="filter-keyword" placeholder="Назва або опис…" th:value="${filter.keyword}"/>
+                </div>
+                <div class="filter-group">
+                    <label>Місто</label>
+                    <select name="city" id="filter-city">
+                        <option value="">Всі міста</option>
+                        <option th:each="c : ${cities}" th:value="${c}" th:text="${c}" th:selected="${c == filter.city}">Місто</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Категорія</label>
+                    <select name="eventType" id="filter-eventType">
+                        <option value="">Всі категорії</option>
+                        <option th:each="t : ${eventTypes}" th:value="${t}" th:text="${t}" th:selected="${t == filter.eventType}">Тип</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>З дати</label>
+                    <input type="date" name="from" id="filter-from" th:value="${filter.from}"/>
+                </div>
+                <div class="filter-group">
+                    <label>По дату</label>
+                    <input type="date" name="to" id="filter-to" th:value="${filter.to}"/>
+                </div>
+                <div class="filter-group">
+                    <label>Погода</label>
+                    <select name="weatherStatus" id="filter-weatherStatus">
+                        <option value="">Будь-яка</option>
+                        <option value="GREEN" th:selected="${filter.weatherStatus == 'GREEN'}">🟢 Чудово</option>
+                        <option value="YELLOW" th:selected="${filter.weatherStatus == 'YELLOW'}">🟡 Можливий дощ</option>
+                        <option value="RED" th:selected="${filter.weatherStatus == 'RED'}">🔴 Погано</option>
+                        <option value="UNKNOWN" th:selected="${filter.weatherStatus == 'UNKNOWN'}">⚪ Невідомо</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary">Шукати</button>
+                    <button type="button" id="reset-btn" class="btn btn-ghost btn-sm" style="margin-left:4px;">Скинути</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="admin-bar">
+            <form th:action="@{/admin/scrape}" method="post">
+                <button type="submit" class="btn btn-outline btn-sm">↻ Оновити івенти</button>
+            </form>
+            <form th:action="@{/admin/refresh-weather}" method="post">
+                <button type="submit" class="btn btn-outline btn-sm">🌤 Оновити погоду</button>
+            </form>
+        </div>
+
+        <div class="events-meta">
+            <span class="count" id="events-count">Завантаження...</span>
+        </div>
+
+        <div id="events-container" class="events-grid"></div>
+
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <div class="icon">🔍</div>
+            <p>Нічого не знайдено. Спробуйте змінити фільтри.</p>
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<script th:src="@{/js/events.js}"></script>
+</body>
+</html>

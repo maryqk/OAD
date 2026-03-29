@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('EventWeather — Івенти + Погода')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <div class="container">
+
+        <div class="hero">
+            <h1>Івенти під <span style="color:var(--accent)">правильну погоду</span></h1>
+            <p>Переглядайте події по всій Україні та одразу бачте прогноз погоди на день заходу.</p>
+
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-value" th:text="${totalEvents}">0</div>
+                    <div class="stat-label">Івентів у базі</div>
+                </div>
+                <div>
+                    <div class="stat-value">16</div>
+                    <div class="stat-label">Днів прогнозу</div>
+                </div>
+                <div>
+                    <div class="stat-value" th:text="${#lists.size(cities)}">0</div>
+                    <div class="stat-label">Міст</div>
+                </div>
+            </div>
+
+            <div style="margin-top:32px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <a th:href="@{/events}" class="btn btn-primary">Переглянути івенти →</a>
+                <a th:href="@{/events(weatherStatus='GREEN')}" class="btn btn-outline">🟢 Тільки хороша погода</a>
+            </div>
+        </div>
+
+        <!-- швидкі фільтри по містах -->
+        <div th:if="${!#lists.isEmpty(cities)}" style="margin-top:32px;">
+            <p style="font-size:13px; color:var(--muted); margin-bottom:12px; text-transform:uppercase; letter-spacing:.5px; font-weight:600;">Популярні міста</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <a th:each="city : ${cities}"
+                   th:href="@{/events(city=${city})}"
+                   th:text="${city}"
+                   class="btn btn-outline btn-sm">Місто</a>
+            </div>
+        </div>
+
+        <!-- якщо база порожня -->
+        <div th:if="${totalEvents == 0}" class="empty-state" style="margin-top:64px;">
+            <div class="icon">🎭</div>
+            <p>База поки порожня. Запустіть скрейпінг щоб завантажити івенти.</p>
+            <form th:action="@{/admin/scrape}" method="post" style="margin-top:20px;">
+                <button type="submit" class="btn btn-primary">Завантажити івенти</button>
+            </form>
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
